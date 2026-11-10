@@ -1,8 +1,8 @@
 package com.rheo.ultracast.ui
 
 import android.content.Context
-import com.google.android.gms.codescanner.GmsBarcodeScannerOptions
-import com.google.android.gms.codescanner.GmsBarcodeScanning
+import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
+import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 import com.google.mlkit.vision.barcode.common.Barcode
 import com.rheo.ultracast.core.PairInfo
 import com.rheo.ultracast.core.PairQr
