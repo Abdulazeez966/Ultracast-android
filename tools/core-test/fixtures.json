@@ -1,0 +1,254 @@
+{
+ "sas": [
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 EF:E7:6F:93:0C:18:F7:5F:23:B2:48:92:92:7D:68:29:1C:22:21:D2:84:BD:AD:AB:62:32:E7:5B:0C:3D:0F:C6\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-384 20:EC:21:8C:37:3C:BB:FA:FD:F9:9E:DE:1A:49:F5:34:C1:94:97:91:24:DD:F0:90:0B:A1:95:F1:6C:27:E7:B0\r\na=fingerprint:sha-256 E3:F7:BD:73:72:C3:BC:1A:98:E2:9B:0E:FF:FD:81:4A:83:0C:FC:76:07:AE:08:C9:B9:82:E5:BC:0E:C6:CE:0F\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "6070",
+   "sasSwapped": "6070"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 DD:A4:F6:1E:F7:6A:DE:D2:A8:7A:FE:23:EC:F3:69:BD:5E:74:8B:9A:34:EF:94:D5:4D:AE:0C:91:F4:06:D4:3E\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 C5:D4:C7:11:EC:3A:22:A5:AF:57:6B:B9:26:AF:C0:8E:6C:DB:9F:AB:97:1D:96:8A:A0:E5:3F:D8:AA:68:0B:C9\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "2299",
+   "sasSwapped": "2299"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 BA:06:15:DD:3F:85:9B:62:E5:5C:39:CC:01:EA:D3:F6:41:82:22:C8:5D:92:6B:8F:B7:01:2C:23:40:3E:AE:06\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 92:78:CB:C0:E5:FD:92:15:6A:E2:07:5E:BB:67:B5:6E:2C:B1:A5:38:44:4F:6C:3A:50:BD:55:1D:6A:94:4F:0E\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "5419",
+   "sasSwapped": "5419"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 09:8D:14:71:5C:68:D4:DF:EB:0B:F3:2C:ED:71:A9:86:79:BA:D9:03:DA:10:1B:72:F0:65:18:15:3E:89:5F:4F\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-384 74:35:5E:8A:61:10:9D:E6:2F:1F:5E:9F:D3:B3:A4:34:27:B6:0E:A9:B8:FD:56:40:8D:96:72:85:30:A3:75:60\r\na=fingerprint:sha-256 84:36:E4:9D:7D:14:02:DA:89:44:72:D1:AE:77:38:25:76:FD:51:67:41:94:38:19:A4:D4:EA:4B:3C:35:79:6C\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "1352",
+   "sasSwapped": "1352"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 F7:7A:60:31:AF:77:6F:CE:4C:9E:2A:24:23:E1:A5:06:D5:3E:EF:DF:A5:8F:BD:76:8B:0F:21:8C:25:A8:FB:F0\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 BC:9F:CD:56:50:4B:63:04:6A:73:2D:76:3B:FB:C9:FB:96:9A:0E:80:72:EB:E7:06:3C:97:CE:6A:8B:2D:B8:63\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "5881",
+   "sasSwapped": "5881"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 55:37:4C:6C:06:C3:25:E4:87:D9:88:A7:95:79:9D:A0:56:52:06:35:33:88:B8:EF:04:B7:16:A6:E7:44:8E:A1\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 8F:F9:3B:5C:64:53:EC:02:D4:0C:DA:CD:30:9B:98:99:59:D1:50:5E:D7:85:A6:D5:5E:07:A2:7A:2E:3D:4F:84\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "8934",
+   "sasSwapped": "8934"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 3A:B3:F7:8C:3F:BF:75:AA:BA:E0:13:E6:DA:56:92:71:29:05:C7:E4:04:8C:59:C0:B7:2D:88:F3:F3:EB:38:FE\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-384 0B:C2:85:DA:E3:C5:86:C9:E7:46:1E:63:D1:DE:45:C5:D1:2F:E0:EE:C4:33:95:40:E4:BF:A6:94:21:13:76:5A\r\na=fingerprint:sha-256 24:7A:D6:AF:B7:96:E0:5C:FD:F9:8E:51:3F:CA:7B:DB:0A:6D:BF:4F:F6:85:B5:E8:F6:1B:77:D3:03:69:4B:1D\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "6032",
+   "sasSwapped": "6032"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 B2:F1:4B:43:A8:77:71:F8:C4:94:09:A7:60:E0:FA:9F:FD:1F:09:1E:AF:0A:B0:AE:4D:67:0E:1F:CF:FC:3A:9D\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 FB:A8:3F:49:A3:77:33:43:97:17:70:0E:12:DC:D5:79:D3:8A:89:DE:EA:80:80:BE:DC:A3:A5:C6:44:8E:17:71\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "5717",
+   "sasSwapped": "5717"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 9B:2B:E5:22:80:21:C0:DF:26:E9:37:5F:EB:2C:F5:50:11:2B:0C:6D:50:70:75:77:D4:1C:CD:D9:90:5F:A3:E7\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 14:E3:7F:B6:94:1F:7B:C5:C7:F2:06:2E:70:46:32:97:6B:4F:58:89:27:AF:6E:CF:D0:6B:61:AB:A0:D3:56:8A\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "8136",
+   "sasSwapped": "8136"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 B3:4A:27:EA:8B:2A:A0:D5:41:98:92:88:09:ED:35:E2:FA:10:39:92:7E:41:91:34:4E:92:8A:CA:52:08:3A:2E\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-384 3F:F0:51:81:96:F4:A7:5E:48:93:DE:A4:8D:B8:9F:71:9D:69:92:E9:49:85:57:8B:08:55:4B:C5:66:C2:7C:23\r\na=fingerprint:sha-256 EE:C3:A5:CC:C3:29:CB:FA:55:C1:3A:B6:82:52:00:FF:46:71:FB:CA:F1:2C:FE:5F:F4:42:76:57:13:56:41:3E\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "1306",
+   "sasSwapped": "1306"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 34:45:54:B6:8B:76:B1:07:5B:A4:8A:5C:68:7F:8F:13:86:C1:65:70:0B:C6:DA:26:6A:CD:7F:38:3F:08:00:E3\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 CD:F0:DB:54:C6:5D:6F:D8:C6:80:44:E8:A8:F7:4F:C7:B6:C6:0A:67:FD:99:8E:7B:B5:74:36:7F:97:B7:71:1E\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "0592",
+   "sasSwapped": "0592"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 28:ED:0F:E7:31:05:92:AA:DF:B9:EF:B9:C1:EC:7E:E7:42:24:49:7A:BC:66:11:55:FC:A1:4B:53:8B:46:F1:19\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 42:E1:01:CE:04:6C:C6:02:82:02:C3:03:01:BB:4F:6E:C2:8C:6A:95:9A:4F:F2:03:34:38:A7:5C:DB:52:EC:B2\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "5304",
+   "sasSwapped": "5304"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 22:A4:F6:72:4A:E0:FC:F5:3D:6B:43:2F:97:F5:3B:A9:E5:B2:6E:1F:7F:51:13:DA:A6:6C:EA:FB:63:7D:E4:04\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-384 23:CE:B5:21:A0:5F:A9:6C:1D:51:6E:13:D4:BC:5D:16:70:D1:56:62:CE:99:7A:33:99:C3:15:30:68:4C:05:9D\r\na=fingerprint:sha-256 E1:59:BF:30:CE:56:C3:E8:3F:FF:05:AF:39:2E:86:EE:6B:22:A7:68:F0:42:7F:AC:88:AB:F4:B2:DD:03:C1:CC\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "6644",
+   "sasSwapped": "6644"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 96:FA:AB:A0:CD:E8:0F:3F:3D:64:2D:B3:98:DF:7F:5F:8F:78:C8:E8:22:8A:74:F8:6D:47:A0:2C:51:96:59:FC\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 83:BE:A8:67:08:05:2F:31:E2:B5:A4:26:7B:0B:39:5F:3E:82:7C:A6:46:11:BC:A1:7E:79:CC:BF:0C:F5:2B:A0\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "0312",
+   "sasSwapped": "0312"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 4D:57:28:3F:EC:2C:D4:CE:55:C7:C0:55:CE:EF:F6:59:BA:C2:6D:34:9B:9B:20:E1:B1:F3:0E:A7:F2:84:6D:B2\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 C0:BD:FC:11:81:4E:2A:97:1B:09:42:3C:99:73:78:D9:7B:C7:59:13:92:AC:32:E3:C5:D3:98:C5:DF:EB:82:4D\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "1109",
+   "sasSwapped": "1109"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 F7:76:75:59:98:53:36:B4:F8:14:33:21:93:BC:E1:49:95:84:F2:D8:30:AD:19:1B:8B:A8:C6:5D:EA:71:B9:5B\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-384 A6:51:30:D7:54:D7:F8:61:53:0F:B5:2B:74:34:31:98:BE:A7:88:62:38:39:F8:4C:58:41:48:95:45:62:4E:0F\r\na=fingerprint:sha-256 FF:82:E7:E0:19:CB:27:EC:A2:44:A1:F3:02:B6:A5:7B:A7:A2:7B:16:BC:65:9A:22:CF:89:12:61:FB:FA:03:51\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "9553",
+   "sasSwapped": "9553"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 95:89:69:70:46:A6:FE:F0:88:90:63:ED:D6:DF:4D:73:EF:0B:02:1C:69:D3:D5:77:E1:47:35:C1:D3:BD:DF:20\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 BB:B6:74:46:E0:95:A4:27:F7:F8:86:81:A5:1E:89:44:09:DF:0D:8D:87:2A:85:D9:05:50:87:A4:E2:8D:03:ED\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "5122",
+   "sasSwapped": "5122"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 DC:6D:B0:23:0A:E7:82:4C:A1:72:C2:19:5D:9B:6C:10:F0:1B:E2:5D:61:DE:6F:56:93:DB:C2:CA:EF:13:D8:4C\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 99:18:7E:7A:1F:AA:2B:8A:D6:59:D2:E8:05:B4:4C:B3:53:9C:D3:AB:C4:D8:3D:BE:2A:5F:D6:84:D9:AA:74:CA\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "7031",
+   "sasSwapped": "7031"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 98:A8:55:C1:3A:22:35:1B:6D:89:F5:66:4F:C8:3F:6F:CF:E0:72:12:67:29:69:A6:28:18:E8:09:06:56:67:46\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-384 F8:F6:7C:E5:9A:E1:B7:D6:48:73:50:3E:A7:54:51:9B:3D:ED:C0:72:40:E2:98:4D:DF:4B:A1:6F:43:44:64:EF\r\na=fingerprint:sha-256 CD:8B:34:F0:FD:F2:F4:9E:4E:42:D6:A1:07:2D:0B:94:E7:69:C9:3A:11:52:50:4C:5B:A5:2E:31:99:D8:55:93\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "2454",
+   "sasSwapped": "2454"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 A5:D4:93:FA:F2:C3:F3:0D:EC:41:31:BC:1C:E5:60:05:28:8B:28:C3:00:5A:1E:66:6E:9E:28:B4:75:AC:F4:5F\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 21:39:F5:66:3A:AD:01:B8:86:BC:73:8B:DC:A8:13:47:D8:76:AF:72:0C:86:7F:74:3D:C9:90:47:B3:28:F1:69\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "2273",
+   "sasSwapped": "2273"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 22:73:05:F9:BA:67:68:F3:4C:18:11:C3:9A:43:09:C2:30:80:AA:21:22:59:30:B0:77:31:1A:DE:6C:F3:21:9A\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 28:E6:B1:2C:0A:A7:41:18:32:CD:F8:BF:01:20:95:D1:B5:95:B1:24:EA:7D:AE:96:B7:C1:E7:3C:D6:B5:13:5B\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "6841",
+   "sasSwapped": "6841"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 E7:F4:28:42:A6:74:CD:D4:CF:63:7A:07:3C:92:6B:22:6C:54:D8:A3:5D:84:36:B5:C9:C3:25:7A:54:17:37:DA\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-384 DF:33:66:A8:36:35:15:CD:EC:C3:5E:C5:1E:54:0A:2B:95:2F:61:3E:81:1C:E6:C2:74:5B:D1:96:0E:15:ED:61\r\na=fingerprint:sha-256 1A:68:DC:70:37:73:4E:3A:7E:AA:83:8D:7F:BE:EB:87:1E:79:6C:ED:34:61:F9:7F:9D:8D:9C:96:CA:86:66:47\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "8483",
+   "sasSwapped": "8483"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 B5:2D:E5:D8:B9:90:F1:F3:9A:47:4A:4C:0C:8E:1E:EC:B8:56:9C:B5:48:FE:27:40:17:03:A3:9C:14:F8:4D:F5\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 1C:6F:A8:D8:31:64:F8:9E:DD:83:1E:F6:8F:AB:A1:43:5B:0F:26:D3:DF:8F:3A:42:57:A9:89:3E:B1:BE:57:D0\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "8613",
+   "sasSwapped": "8613"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 EB:E7:CD:8D:51:16:E8:F0:AF:07:B3:71:F4:8B:CB:DD:DE:FE:D3:49:E3:05:68:A4:3F:87:EC:F6:FE:F0:DE:5A\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 F4:99:31:54:8D:56:4F:58:72:CC:95:4B:23:1D:06:CE:3C:CE:CC:E5:7C:2A:F2:AD:2D:64:79:91:48:56:32:B3\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "8999",
+   "sasSwapped": "8999"
+  },
+  {
+   "local": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-256 56:24:78:F1:B7:C4:43:06:55:43:EC:63:EA:27:D9:D2:C9:17:CE:60:41:AE:9F:FA:01:8A:99:C5:9D:3F:90:07\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "remote": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=fingerprint:sha-384 61:DD:8C:4F:69:A7:6D:99:A4:CD:4B:A0:59:10:5A:DC:C6:E2:E7:CF:7D:D2:CE:34:79:6B:AB:46:97:1D:4A:A5\r\na=fingerprint:sha-256 97:95:94:6C:66:B6:3D:6D:21:35:98:92:86:18:C0:10:A6:52:1B:93:76:DF:9B:86:C2:74:0F:1D:C9:4B:99:EF\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "sas": "3429",
+   "sasSwapped": "3429"
+  }
+ ],
+ "hmac": [
+  {
+   "key": "k",
+   "msg": "hello",
+   "hex": "406e4b43f87095aa86ca6299d25e875921fefa180f02043bb29bec5681c0c2d0"
+  },
+  {
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "msg": "ultracast-proof:abc",
+   "hex": "e887b8e60a3de487f7c971d851b6ba8a7723636ba7c4a8fe2569bc00c5a0475a"
+  },
+  {
+   "key": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "msg": "long key test",
+   "hex": "1f4cc38fff61af1504bbcf24bd1d5debb4a14c96ed6ec43f2198e567e4e52f24"
+  },
+  {
+   "key": "secret-€",
+   "msg": "unicode ✓ message",
+   "hex": "0b1d8f52454c34cacdd191c068e96e1569437cabaafb6e68223871dc51fda627"
+  }
+ ],
+ "proofs": [
+  {
+   "secret": "f731e764eb62b88d35f7790b112b8a684b17e72d0be748ce93e33c0f02d85e5e",
+   "nonce": "05931c71dab6f3484fbde2ee92ea8be3",
+   "proof": "e51a3a6f8205f943a96354d5369c3cecad86fad5b67ce7e160d133fe2aec10b8",
+   "cnonce": "e439e001faea204bf88ce6bfc584af45",
+   "hostProof": "d873e8f3940216fbece48974da4864900b92c6c0ea19802acf1f6d0e88650622"
+  },
+  {
+   "secret": "cbf8bc05db468d577f9cf4a16b24724ead8d2c0f5765fd9d4da2d4ec7ec6f762",
+   "nonce": "acc0e4161769e2c92cf9cb9b5760b258",
+   "proof": "9f7712d6c65a7ed6c3c35d8eeedc1bb3803497d4e069ea1a02e966afb7aea982",
+   "cnonce": "147e3adeafcccb40a455cf6807c776d8",
+   "hostProof": "5c7576f8418ee206d3d387f574c5b0657c4c676198d34c73f236be597ad2a3cf"
+  }
+ ],
+ "sdpMacs": [
+  {
+   "secret": "f731e764eb62b88d35f7790b112b8a684b17e72d0be748ce93e33c0f02d85e5e",
+   "role": "host",
+   "type": "offer",
+   "sdp": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=group:BUNDLE 0\r\na=fingerprint:sha-256 65:F0:DC:5D:39:DA:8C:C5:35:6F:2C:95:FE:F5:0B:32:8B:8B:DB:C9:7C:12:63:81:23:8E:EF:A5:1A:F3:EA:2C\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "mac": "89b8212fa8b9ec456530a3350e95b1ad61400dae253b48612ffb7336dda16709"
+  },
+  {
+   "secret": "f731e764eb62b88d35f7790b112b8a684b17e72d0be748ce93e33c0f02d85e5e",
+   "role": "host",
+   "type": "answer",
+   "sdp": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=group:BUNDLE 0\r\na=fingerprint:sha-256 BC:2A:EF:AE:72:2E:78:59:43:68:12:1A:62:80:A7:9A:D0:C2:44:88:58:39:52:73:3E:6B:67:A7:56:C0:E1:55\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "mac": "6e892cfa40895246948b3d93b764e72ea2c292453f03770af2869e3308b925d0"
+  },
+  {
+   "secret": "f731e764eb62b88d35f7790b112b8a684b17e72d0be748ce93e33c0f02d85e5e",
+   "role": "phone",
+   "type": "offer",
+   "sdp": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=group:BUNDLE 0\r\na=fingerprint:sha-256 46:50:B9:1D:6B:2D:75:ED:E1:EF:8C:52:F5:89:21:C3:C3:37:4D:8D:FD:DC:56:F4:C3:CA:B6:11:8E:FF:6B:B9\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "mac": "7667e7ee5c18c10f248d1748a04f2838b04d55f4c1775955461060e8edbf418f"
+  },
+  {
+   "secret": "f731e764eb62b88d35f7790b112b8a684b17e72d0be748ce93e33c0f02d85e5e",
+   "role": "phone",
+   "type": "answer",
+   "sdp": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=group:BUNDLE 0\r\na=fingerprint:sha-256 7A:5F:8E:7F:2D:DD:38:5D:CA:9E:ED:6B:3F:EB:41:3C:08:2C:D5:26:EB:B1:2E:DD:0D:32:95:E3:08:7E:F8:BD\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "mac": "5f0e3cfc86499db796726ebe20d4dfa9ac91174e215b244cc82800476e577d36"
+  },
+  {
+   "secret": "cbf8bc05db468d577f9cf4a16b24724ead8d2c0f5765fd9d4da2d4ec7ec6f762",
+   "role": "host",
+   "type": "offer",
+   "sdp": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=group:BUNDLE 0\r\na=fingerprint:sha-256 98:51:F5:98:8D:E7:86:FC:2B:E3:41:A9:BF:26:67:E6:7F:6A:EA:7E:32:CE:66:EA:EB:A3:D2:01:7B:C6:9E:27\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "mac": "86888a44b66dd7580a3839f8a8af531d21f446e7bffec86bef1e84f8ade2ede2"
+  },
+  {
+   "secret": "cbf8bc05db468d577f9cf4a16b24724ead8d2c0f5765fd9d4da2d4ec7ec6f762",
+   "role": "host",
+   "type": "answer",
+   "sdp": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=group:BUNDLE 0\r\na=fingerprint:sha-256 7A:9D:0F:49:33:80:1A:7F:18:75:42:4B:14:B3:7A:1B:7D:26:39:24:BE:FF:D7:BD:E9:81:88:83:46:B7:EC:25\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "mac": "1d297c1be3db0a02d98f3ae94636522a2956a8a064ea62426ff3eb9053c7033b"
+  },
+  {
+   "secret": "cbf8bc05db468d577f9cf4a16b24724ead8d2c0f5765fd9d4da2d4ec7ec6f762",
+   "role": "phone",
+   "type": "offer",
+   "sdp": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=group:BUNDLE 0\r\na=fingerprint:sha-256 7C:80:9F:79:9E:99:38:98:0A:30:6A:AE:D0:89:8F:C2:6E:73:65:6A:F3:ED:EC:7C:69:02:8B:E7:70:62:59:FE\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "mac": "496d529efcc60858cab2a4364640570b14e5e441902b5da16a432c1c89b011e8"
+  },
+  {
+   "secret": "cbf8bc05db468d577f9cf4a16b24724ead8d2c0f5765fd9d4da2d4ec7ec6f762",
+   "role": "phone",
+   "type": "answer",
+   "sdp": "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=group:BUNDLE 0\r\na=fingerprint:sha-256 B7:12:3B:4D:F5:63:4F:70:6C:1F:E6:83:67:22:C6:E3:25:10:13:4F:C2:E1:0C:A1:C6:21:47:87:4C:52:0B:CD\r\na=setup:actpass\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n",
+   "mac": "4f067366471b311cae63c27942bda4936370a6bbfb66a3d557d3118775679b00"
+  }
+ ],
+ "sha256": {
+  "in": "abc",
+  "hex": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+ }
+}

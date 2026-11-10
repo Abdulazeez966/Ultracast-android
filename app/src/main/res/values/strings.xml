@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">UltraCast</string>
+    <string name="accessibility_description">Lets your own laptop, which you have connected to UltraCast, tap, swipe and type on this phone while you are sharing its screen. It does nothing on its own and nothing is sent anywhere outside your hotspot.</string>
+</resources>
