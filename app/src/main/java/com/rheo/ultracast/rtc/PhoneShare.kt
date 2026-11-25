@@ -47,7 +47,9 @@ class PhoneShare(
     private val signSdp: (type: String, sdp: String) -> String?,
     private val verifyHost: (type: String, sdp: String, mac: String?) -> Boolean,
     private val audioEnabled: () -> Boolean,
-    private val onSound: (on: Boolean, note: String) -> Unit
+    private val onSound: (on: Boolean, note: String) -> Unit,
+    // Menu commands that are not taps (turn the screen, dark screen, power): the session answers them, and the answer goes back over this same lane.
+    private val onSideCommand: (Map<String, Any?>, (Map<String, Any?>) -> Unit) -> Boolean
 ) {
     private var adc: DataChannel? = null
     private var audio: PhoneAudio? = null
@@ -311,8 +313,11 @@ class PhoneShare(
 
     private fun onPctl(text: String) {
         if (!live) return
-        val svc = UltraAccessibilityService.instance ?: return
         val m = Json.obj(text) ?: return
+        val side = m.str("t")
+        // Turning the screen and the dark screen do not need Accessibility; they work even when only this screen link is open.
+        if (side == "rotate" || side == "awake" || side == "power-ask") { onSideCommand(m) { r -> send(r) }; return }
+        val svc = UltraAccessibilityService.instance ?: return
         val (w, h) = realSize()
         when (m.str("t")) {
             "tap" -> { val x = frac(m, "x") ?: return; val y = frac(m, "y") ?: return; onLaptopActed(); svc.press(x * w, y * h, 50) }

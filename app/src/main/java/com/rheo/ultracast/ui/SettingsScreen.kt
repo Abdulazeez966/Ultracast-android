@@ -37,8 +37,9 @@ fun SettingsScreen(session: UltraSession) {
     when (page) {
         "files" -> FilesPage(session) { page = "main" }
         "trusted" -> TrustedPage(session) { page = "main" }
-        "advanced" -> AdvancedPage(session, { page = "sharelog" }) { page = "main" }
+        "advanced" -> AdvancedPage(session, { page = "sharelog" }, { page = "privacy" }) { page = "main" }
         "sharelog" -> ShareLogPage { page = "advanced" }
+        "privacy" -> PrivacyPage { page = "advanced" }
         else -> MainPage(session) { page = it }
     }
 }
@@ -52,6 +53,17 @@ private fun MainPage(session: UltraSession, go: (String) -> Unit) {
     val overlayOk = remember(settings, trusted) { android.provider.Settings.canDrawOverlays(ctx) }
     ScreenColumn {
         Title("Settings")
+
+        Label("Approvals")
+        Group {
+            // The master choice is read from the two real choices, so it can never disagree with them.
+            val noAsk = settings.shareApproval == "auto" && settings.receiveMode == "auto"
+            SwitchRow(
+                "Don't ask me for my laptop",
+                "A laptop you already trust can look at this phone and send files without UltraCast asking first. Android's own \"Start recording or casting?\" box still appears, and nothing can remove it. When UltraCast is not open you get a notification to tap.",
+                noAsk
+            ) { on -> session.updateSettings(settings.copy(shareApproval = if (on) "auto" else "ask", receiveMode = if (on) "auto" else "every")) }
+        }
 
         Label("General")
         Group {
@@ -88,7 +100,7 @@ private fun MainPage(session: UltraSession, go: (String) -> Unit) {
 }
 
 @Composable
-private fun AdvancedPage(session: UltraSession, openLog: () -> Unit, back: () -> Unit) {
+private fun AdvancedPage(session: UltraSession, openLog: () -> Unit, openPrivacy: () -> Unit, back: () -> Unit) {
     val settings by session.settings.collectAsState()
     ScreenColumn {
         PageTop("Advanced", back)
@@ -110,7 +122,7 @@ private fun AdvancedPage(session: UltraSession, openLog: () -> Unit, back: () ->
             if (Features.PHONE_SHARE) {
                 Divider()
                 MenuRow(
-                    "Laptop asks to see this phone", "What happens first",
+                    "Laptop asks to see this phone", "What happens first. The \"Don't ask me\" switch at the top sets this and file receiving together",
                     listOf("ask" to "Ask me first", "auto" to "Go to Android's prompt"),
                     settings.shareApproval
                 ) { session.updateSettings(settings.copy(shareApproval = it)) }
@@ -118,8 +130,21 @@ private fun AdvancedPage(session: UltraSession, openLog: () -> Unit, back: () ->
             Divider()
             LinkRow("Screen sharing log", "Every step when the laptop looks at this phone. Send it to Claude if sharing fails", "", openLog)
             Divider()
+            LinkRow("Privacy and licenses", "What the app keeps, and why it asks for each permission", "", openPrivacy)
+            Divider()
             LinkRow("Show the intro again", "The three short screens from the first start", "") { session.updateSettings(settings.copy(tourSeen = false)) }
         }
+    }
+}
+
+@Composable
+private fun PrivacyPage(back: () -> Unit) {
+    ScreenColumn {
+        PageTop("Privacy and licenses", back)
+        Muted("No accounts, no cloud, no analytics. Your screen, sound, taps, copied text and files go only between your own paired devices on your own network, and nothing is recorded by the app.")
+        Muted("Kept on this phone: your settings, the list of trusted laptops (encrypted), and a short troubleshooting log that lives in memory only. Remove a laptop in Devices to forget it.")
+        Muted("Permissions: screen capture (to show this screen; Android asks every time), Accessibility (so the laptop can tap and type, off until you turn it on), Microphone (Android requires it to capture this phone's own sound; the app does not record the microphone), Display over other apps (rotate and dim), Notifications and battery (keep the link running).")
+        Muted("Font: Jost is bundled in the app and published under the SIL Open Font License 1.1. The license text is in the app's licenses folder. The full notice is PRIVACY.md in the project.")
     }
 }
 

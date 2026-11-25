@@ -22,12 +22,16 @@ import kotlin.math.sin
 fun RingView(mbps: Double, active: Boolean, modifier: Modifier = Modifier) {
     val uc = LocalUC.current
     val transition = rememberInfiniteTransition(label = "ring")
-    val phase by transition.animateFloat(
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    // Guide motion.md: respect "Remove animations" (Android's animation scale set to 0): draw the ring still.
+    val still = androidx.compose.runtime.remember { try { android.provider.Settings.Global.getFloat(ctx.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f } catch (e: Exception) { false } }
+    val animated by transition.animateFloat(
         initialValue = 0f,
         targetValue = (2.0 * PI).toFloat(),
         animationSpec = infiniteRepeatable(animation = tween(durationMillis = 6000, easing = LinearEasing), repeatMode = RepeatMode.Restart),
         label = "phase"
     )
+    val phase = if (still) 0f else animated
     val color = uc.accent
     Canvas(modifier) {
         val w = size.width

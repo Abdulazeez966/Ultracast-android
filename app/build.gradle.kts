@@ -12,8 +12,8 @@ android {
         applicationId = "com.rheo.ultracast"
         minSdk = 26
         targetSdk = 34
-        versionCode = 10
-        versionName = "0.9.2"
+        versionCode = 17
+        versionName = "0.9.9"
     }
 
     buildTypes {

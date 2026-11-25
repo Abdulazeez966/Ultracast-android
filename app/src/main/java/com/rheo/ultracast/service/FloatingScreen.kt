@@ -56,7 +56,7 @@ class FloatingScreen(private val ctx: Context, private val session: UltraSession
         val bar = LinearLayout(ctx)
         bar.orientation = LinearLayout.HORIZONTAL
         bar.gravity = Gravity.CENTER_VERTICAL
-        bar.setBackgroundColor(Color.parseColor("#05080F"))
+        bar.setBackgroundColor(Color.parseColor("#0C0D0E"))
         val title = label("UltraCast  (drag here)", cyan, 12)
         bar.addView(title, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f))
         val ctl = label("Control", cyan, 13)

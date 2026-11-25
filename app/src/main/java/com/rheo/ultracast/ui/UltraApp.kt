@@ -1,6 +1,10 @@
 package com.rheo.ultracast.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -172,7 +176,7 @@ private fun Overlay(content: @Composable ColumnScope.() -> Unit) {
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color(0xCC050810))
+            .background(Color(0xCC0C0D0E))
             .pointerInput(Unit) { detectTapGestures { } },
         contentAlignment = Alignment.Center
     ) {
@@ -185,21 +189,40 @@ private fun Overlay(content: @Composable ColumnScope.() -> Unit) {
 @Composable
 private fun BottomBar(selected: Int, linked: Boolean, onSelect: (Int) -> Unit) {
     val uc = LocalUC.current
-    Row(Modifier.fillMaxWidth().background(uc.surface)) {
-        val names = listOf("Home", "Control", "Devices", "Settings")
-        for (i in names.indices) {
-            val on = i == selected
-            Column(
-                Modifier
-                    .weight(1f)
-                    .heightIn(min = 64.dp)
-                    .clickable(role = Role.Tab) { onSelect(i) }
-                    .padding(vertical = 10.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
-            ) {
-                Dot(on || (i == 1 && linked))
-                T(names[i], 13, if (on) uc.accent else uc.muted, if (on) FontWeight.SemiBold else FontWeight.Normal, modifier = Modifier.padding(top = 4.dp))
+    val names = listOf("Home", "Control", "Devices", "Settings")
+    // Reduced motion: when the phone's animations are off, the highlight jumps instead of sliding.
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val still = remember { android.provider.Settings.Global.getFloat(ctx.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().background(uc.surface)) {
+        val tabW = maxWidth / names.size
+        val x by androidx.compose.animation.core.animateDpAsState(
+            targetValue = tabW * selected,
+            animationSpec = if (still) androidx.compose.animation.core.snap() else androidx.compose.animation.core.tween(220, easing = androidx.compose.animation.core.FastOutSlowInEasing),
+            label = "tabPill"
+        )
+        // The one signature motion on this bar: the highlight slides to the tab you picked.
+        Box(
+            Modifier
+                .offset(x = x + 6.dp, y = 6.dp)
+                .width(tabW - 12.dp)
+                .height(52.dp)
+                .border(1.dp, uc.accent, RoundedCornerShape(14.dp))
+        )
+        Row(Modifier.fillMaxWidth()) {
+            for (i in names.indices) {
+                val on = i == selected
+                Column(
+                    Modifier
+                        .weight(1f)
+                        .heightIn(min = 64.dp)
+                        .clickable(role = Role.Tab) { onSelect(i) }
+                        .padding(vertical = 10.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Dot(on || (i == 1 && linked))
+                    T(names[i], 13, if (on) uc.accent else uc.muted, if (on) FontWeight.SemiBold else FontWeight.Normal, modifier = Modifier.padding(top = 4.dp))
+                }
             }
         }
     }

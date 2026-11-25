@@ -40,7 +40,7 @@ The Android screens and the connection to Android's own video (WebRTC) library w
 - Power: "Laptop power" (Lock, Sleep, Restart, Shut down). The laptop asks its owner to confirm all but Lock. The laptop can also lock this phone or open its power menu (needs Accessibility on; lock needs Android 9+, power menu Android 12+).
 - The laptop can turn this phone's screen landscape / portrait / automatic (uses a 1-pixel invisible window, needs "Display over other apps").
 - Copy and paste both ways (text, up to 6000 characters; Settings > Copy and paste). Laptop to phone works any time. Phone to laptop works while UltraCast is in front, or from the notification's "Send clipboard" button. Text a password manager marks as secret is never sent. What was on either clipboard before connecting is not sent.
-- Fonts: Jost (Futura-style, words) and Barlow (DIN-style, numbers), SIL Open Font License, in res/font.
+- Font: Jost (Futura-style, words and numbers; numbers use tabular figures), SIL Open Font License, in res/font.
 - Security: a returning laptop and phone now sign every call description with their shared key, so nobody in between on the hotspot can swap the call's encryption keys. Needs laptop app 0.7.0. Older phone apps are refused by the new laptop app until updated.
 - None of the new screens has been compiled or run on a real phone yet. The first GitHub build is the test.
 
@@ -57,7 +57,7 @@ The Android screens and the connection to Android's own video (WebRTC) library w
 - Not verified on hardware: brightness 0 from an overlay on every phone make; a fully locked phone may stop the capture.
 
 ## 0.8.3: fonts
-Jost for words, Barlow for numbers (speed, delay, matching code); Sora and IBM Plex Mono removed.
+Jost for words and numbers; Barlow dropped in 0.9.5 (it is a grotesk, banned by the font guide).
 
 ## 0.9.0: staying connected, and easier to use
 - **Leaving the app no longer ends control.** Control stays on while you use other apps. If the link drops, the phone knocks again by itself for 2 minutes ("Reconnecting...") before giving up; a "Try again" button follows.
@@ -75,3 +75,31 @@ Settings > Advanced > **Screen sharing log**: a diary of every step when the lap
 
 ## 0.9.2
 Fixes from the first real screen-sharing log (Android 16): (1) Android's check "Media projections require a foreground service of type MEDIA_PROJECTION" sometimes failed right after the permission; the service now restarts its foreground state before sharing and the app retries twice (0.5 s apart) with the same permission. (2) A late "stopped" message from an older capture used to end the new share a moment after it began; each capture now only listens to its own stop.
+
+## 0.9.3
+Colors: the dark theme's navy is now neutral gray, same values as laptop 0.8.7. The cyan accent and glow are unchanged. Light theme unchanged. Changed in Theme.kt, the screen menu, the intro and reconnect overlays, the floating window bar and colors.xml.
+
+## 0.9.4 (design guides applied)
+- Glow only on active things: primary buttons no longer glow (cards for a nearby, connecting or controlling laptop still do).
+- Reduced motion: with Android's "Remove animations" on, the wavy ring is drawn still.
+- Privacy and licenses: Settings > Advanced > Privacy and licenses, PRIVACY.md, and the Jost OFL license text in the app's assets.
+
+## 0.9.5
+- Barlow removed (grotesk, banned by the font guide). Jost does numbers too, with tabular figures.
+- Bottom bar: the highlight slides to the tab you pick (about 0.22 s; jumps instead if the phone's animations are off).
+- Not verified on a device: this build has only been syntax-checked here, the GitHub build is the real compile test.
+
+## 0.9.6
+- New app icon (concept A, the ring: dot, solid ring, wavy outer ring) as an adaptive icon on the #121315 background, plus a monochrome version for Android 13+ themed icons. Not seen on a real launcher yet.
+
+## 0.9.7
+- Light theme: the slight blue tint is gone (neutral gray backgrounds, borders and text; accent unchanged). Dark theme and design guides unchanged. Syntax-checked only; the GitHub build is the real compile test.
+
+## 0.9.8
+- The phone now answers the laptop's menu commands (turn the screen, dark screen, lock/power menu) that arrive over the phone-screen control lane, so they work when only "This laptop controls the phone" is running. Before, they were only understood on the main link. Turning the screen and dark screen work without Accessibility; both still need "Display over other apps" (the phone says so if it is off).
+- Not verified: only brace-balance checked here (no Kotlin compiler in this environment); the GitHub build is the real compile test.
+
+## 0.9.9
+- Settings > Approvals > "Don't ask me for my laptop": a trusted laptop can look at this phone and send files without UltraCast asking first (sets "Laptop asks to see this phone" and file receiving together). Android's own "Start recording or casting?" box cannot be removed and still appears.
+- The laptop can ask to see the phone while UltraCast is not open: a pop-up notification "The laptop wants to see this phone" appears; one tap opens Android's box (Android does not let apps open it from the background any other way). If nobody taps within 90 seconds the request is declined politely. With "Ask me first" the notification says to tap to answer.
+- Not verified: only brace-balance checked (no Kotlin compiler here); the GitHub build is the real compile test. Needs the Notifications permission (Home checklist).

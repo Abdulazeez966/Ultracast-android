@@ -91,7 +91,7 @@ fun DropMenu(entries: List<MenuEntry>, onDismiss: () -> Unit, modifier: Modifier
                     .padding(horizontal = 16.dp, vertical = 11.dp),
                 contentAlignment = Alignment.CenterStart
             ) {
-                T(e.label, 15, if (e.danger) Color(0xFFF87171) else Color(0xFFE8ECF4), FontWeight.Medium)
+                T(e.label, 15, if (e.danger) Color(0xFFF87171) else Color(0xFFE9EAEC), FontWeight.Medium)
             }
         }
     }

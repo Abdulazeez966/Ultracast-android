@@ -29,15 +29,15 @@ class UC(
 
 val DarkUC = UC(
     dark = true,
-    bg = Color(0xFF0B0F1A), surface = Color(0xFF141B2D), raised = Color(0xFF1B2440), border = Color(0xFF26314F),
-    accent = Color(0xFF22D3EE), onAccent = Color(0xFF031318), text = Color(0xFFE8ECF4), muted = Color(0xFF8F9BB3),
+    bg = Color(0xFF121315), surface = Color(0xFF1C1E21), raised = Color(0xFF26282C), border = Color(0xFF4A4E55),
+    accent = Color(0xFF22D3EE), onAccent = Color(0xFF031318), text = Color(0xFFE9EAEC), muted = Color(0xFFA1A5AD),
     warn = Color(0xFFFBBF24), bad = Color(0xFFF87171)
 )
 
 val LightUC = UC(
     dark = false,
-    bg = Color(0xFFF3F6FB), surface = Color(0xFFFFFFFF), raised = Color(0xFFE8EEF7), border = Color(0xFFD5DCE8),
-    accent = Color(0xFF0E7490), onAccent = Color(0xFFFFFFFF), text = Color(0xFF0B1220), muted = Color(0xFF5B6477),
+    bg = Color(0xFFF3F4F5), surface = Color(0xFFFFFFFF), raised = Color(0xFFEBECEE), border = Color(0xFFD3D5D8),
+    accent = Color(0xFF0E7490), onAccent = Color(0xFFFFFFFF), text = Color(0xFF121315), muted = Color(0xFF575B63),
     warn = Color(0xFFB45309), bad = Color(0xFFB91C1C)
 )
 

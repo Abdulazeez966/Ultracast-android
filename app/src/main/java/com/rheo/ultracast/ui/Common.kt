@@ -56,7 +56,8 @@ fun T(
         color = color,
         fontSize = size.sp,
         fontWeight = weight,
-        fontFamily = if (mono) Barlow else Jost,
+        fontFamily = Jost,
+        style = if (mono) androidx.compose.ui.text.TextStyle(fontFeatureSettings = "tnum") else androidx.compose.ui.text.TextStyle.Default,
         textAlign = align,
         lineHeight = (size * 1.35f).sp
     )
@@ -112,7 +113,8 @@ fun UCButton(
         BtnKind.Danger -> uc.bad
         BtnKind.Normal -> uc.border
     }
-    val glowMod = if (kind == BtnKind.Primary && uc.dark && enabled) Modifier.shadow(10.dp, shape, ambientColor = uc.accent, spotColor = uc.accent) else Modifier
+    // Guide: glow only on the active element, so primary buttons no longer glow.
+    val glowMod = Modifier
     Box(
         modifier = modifier
             .heightIn(min = 48.dp)

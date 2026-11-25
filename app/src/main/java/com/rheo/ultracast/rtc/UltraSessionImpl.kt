@@ -199,7 +199,8 @@ class UltraSessionImpl(private val app: Application) : UltraSession {
         signSdp = { type, sdp -> signSdp(type, sdp) },
         verifyHost = { type, sdp, mac -> verifyHost(type, sdp, mac) },
         audioEnabled = { settingsFlow.value.phoneSound },
-        onSound = { on, why -> shareFlow.value = shareFlow.value.copy(soundOn = on, soundNote = why) }
+        onSound = { on, why -> shareFlow.value = shareFlow.value.copy(soundOn = on, soundNote = why) },
+        onSideCommand = { m, reply -> onLaptopMessage(m, reply) }
     )
 
     private val vibrator: Vibrator? = try { app.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator } catch (e: Exception) { null }
@@ -832,7 +833,7 @@ class UltraSessionImpl(private val app: Application) : UltraSession {
 
     // ---------- messages from the laptop that are not about control: copy and paste, power, turning the screen ----------
     /** Returns true when the message was handled here. */
-    private fun onLaptopMessage(m: Map<String, Any?>): Boolean {
+    private fun onLaptopMessage(m: Map<String, Any?>, reply: (Map<String, Any?>) -> Unit = { out(it) }): Boolean {
         when (m.str("t")) {
             "clip" -> {
                 val text = m.str("s") ?: return true
@@ -852,27 +853,27 @@ class UltraSessionImpl(private val app: Application) : UltraSession {
                 val svc = UltraAccessibilityService.instance
                 if (a != "lock" && a != "menu") return true
                 if (svc == null) {
-                    out(mapOf("t" to "power-answer", "a" to a, "ok" to false, "note" to "Turn on UltraCast under Accessibility on the phone first."))
+                    reply(mapOf("t" to "power-answer", "a" to a, "ok" to false, "note" to "Turn on UltraCast under Accessibility on the phone first."))
                 } else {
                     val ok = if (a == "lock") svc.lockScreen() else svc.powerMenu()
-                    out(mapOf("t" to "power-answer", "a" to a, "ok" to ok, "note" to if (ok) "" else "This Android version cannot do that."))
+                    reply(mapOf("t" to "power-answer", "a" to a, "ok" to ok, "note" to if (ok) "" else "This Android version cannot do that."))
                 }
                 return true
             }
             "rotate" -> {
                 val mode: String = m.str("m") ?: return true
                 if (mode != "landscape" && mode != "portrait" && mode != "auto") return true
-                ScreenOrientation.apply(app, mode) { reason -> post { out(mapOf("t" to "rotate-result", "ok" to (reason == null), "note" to (reason ?: ""))) } }
+                ScreenOrientation.apply(app, mode) { reason -> post { reply(mapOf("t" to "rotate-result", "ok" to (reason == null), "note" to (reason ?: ""))) } }
                 return true
             }
             "awake" -> {
                 val mode: String = m.str("m") ?: return true
-                fun reply(reason: String?) = post { out(mapOf("t" to "awake-result", "m" to mode, "ok" to (reason == null), "note" to (reason ?: ""))) }
+                fun answer(reason: String?) = post { reply(mapOf("t" to "awake-result", "m" to mode, "ok" to (reason == null), "note" to (reason ?: ""))) }
                 when (mode) {
-                    "on" -> { ScreenAwake.stayAwake(app, true); ScreenAwake.dim(app, false) { reply(it) } }
-                    "dark" -> { ScreenAwake.stayAwake(app, true); ScreenAwake.dim(app, true) { reply(it) } }
-                    "wake" -> { ScreenAwake.wake(app); reply(null) }
-                    "off" -> { ScreenAwake.stayAwake(app, false); ScreenAwake.dim(app, false) { reply(it) } }
+                    "on" -> { ScreenAwake.stayAwake(app, true); ScreenAwake.dim(app, false) { answer(it) } }
+                    "dark" -> { ScreenAwake.stayAwake(app, true); ScreenAwake.dim(app, true) { answer(it) } }
+                    "wake" -> { ScreenAwake.wake(app); answer(null) }
+                    "off" -> { ScreenAwake.stayAwake(app, false); ScreenAwake.dim(app, false) { answer(it) } }
                 }
                 return true
             }
@@ -1075,6 +1076,7 @@ class UltraSessionImpl(private val app: Application) : UltraSession {
 
     // ---------- the laptop-controls-phone direction ----------
     private fun denyShare(note: String) {
+        com.rheo.ultracast.service.ShareNotice.clear(app)
         ShareTrace.add("Telling the laptop: not sharing. " + note)
         sendSignal(mapOf("ctl" to "share-denied"))
         shareFlow.value = shareFlow.value.copy(phase = "off", note = note)
@@ -1085,14 +1087,39 @@ class UltraSessionImpl(private val app: Application) : UltraSession {
         ShareTrace.add("The laptop asked to see this phone (connection " + connFlow.value.phase + ", share " + shareFlow.value.phase + ")")
         if (connFlow.value.phase != Phase.CONNECTED) { sendSignal(mapOf("ctl" to "share-denied")); return }
         if (shareFlow.value.phase != "off") return
-        if (settingsFlow.value.shareApproval == "ask") askShareFlow.value = true else beginProjection()
+        if (settingsFlow.value.shareApproval == "ask") {
+            askShareFlow.value = true
+            if (!foreground) com.rheo.ultracast.service.ShareNotice.show(app, "The laptop wants to see this phone", "Tap to look at the request and answer it.")
+        } else beginProjection()
     }
 
     /** Ask Android for its own "Start recording or casting?" screen (the Activity shows it). */
     private fun beginProjection() {
         ShareTrace.add("Asking Android for the screen-sharing permission")
         shareFlow.value = shareFlow.value.copy(phase = "starting", note = "")
-        projFlow.tryEmit(Unit)
+        if (foreground) projFlow.tryEmit(Unit)
+        else {
+            // UltraCast is not on screen: Android will not open its box from here, so a tap on a notification does it.
+            ShareTrace.add("UltraCast is not on screen: asking with a notification")
+            shareFlow.value = shareFlow.value.copy(note = "Waiting for you to tap the notification on the phone.")
+            com.rheo.ultracast.service.ShareNotice.show(app, "The laptop wants to see this phone", "Tap here, then Allow on Android's box. No need to open UltraCast first.")
+            waitForTap()
+        }
+    }
+
+    /** If nobody taps the notification, give up politely so the laptop is not left waiting. */
+    private fun waitForTap() {
+        val t = java.util.Timer(true)
+        t.schedule(object : java.util.TimerTask() {
+            override fun run() {
+                post {
+                    if (shareFlow.value.phase == "starting" && pendingProjection == null) {
+                        com.rheo.ultracast.service.ShareNotice.clear(app)
+                        denyShare("You did not tap the notification in time.")
+                    }
+                }
+            }
+        }, 90_000)
     }
 
     override fun startSharing() {
@@ -1107,6 +1134,7 @@ class UltraSessionImpl(private val app: Application) : UltraSession {
 
     override fun answerShare(allow: Boolean) {
         post {
+            com.rheo.ultracast.service.ShareNotice.clear(app)
             askShareFlow.value = false
             if (allow) beginProjection() else denyShare("")
         }
@@ -1114,6 +1142,7 @@ class UltraSessionImpl(private val app: Application) : UltraSession {
 
     override fun projectionResult(resultCode: Int, data: Intent?) {
         post {
+            com.rheo.ultracast.service.ShareNotice.clear(app)
             ShareTrace.add("Android's permission screen answered: " + (if (resultCode == Activity.RESULT_OK) "Allowed" else "Not allowed (code " + resultCode + ")") + (if (data == null) ", no permission data" else ""))
             if (resultCode != Activity.RESULT_OK || data == null) { denyShare("Sharing was not allowed on this phone."); return@post }
             pendingProjection = data

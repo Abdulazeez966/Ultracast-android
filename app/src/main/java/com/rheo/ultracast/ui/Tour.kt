@@ -31,7 +31,7 @@ private val PAGES = listOf(
 fun Tour(onDone: () -> Unit) {
     var page by remember { mutableStateOf(0) }
     Box(
-        Modifier.fillMaxSize().background(Color(0xE6050810)).pointerInput(Unit) { detectTapGestures { } },
+        Modifier.fillMaxSize().background(Color(0xE60C0D0E)).pointerInput(Unit) { detectTapGestures { } },
         contentAlignment = Alignment.Center
     ) {
         Box(Modifier.padding(24.dp)) {

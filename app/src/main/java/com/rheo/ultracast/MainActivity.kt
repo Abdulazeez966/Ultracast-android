@@ -41,6 +41,23 @@ class MainActivity : ComponentActivity() {
     // whatever the answer, the screen-sharing prompt follows.
     private val audioPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { launchProjection() }
 
+    private fun startProjectionFlow() {
+        if (Build.VERSION.SDK_INT >= 29 && session.settings.value.phoneSound &&
+            checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            audioPermission.launch(Manifest.permission.RECORD_AUDIO)
+        } else launchProjection()
+    }
+
+    // Set when the person tapped the "laptop wants to see this phone" notification; acted on once the screen is really showing.
+    private var noticeTapped = false
+    private fun noticeIntent(i: Intent?) {
+        if (i?.getBooleanExtra(com.rheo.ultracast.service.ShareNotice.EXTRA, false) == true) { i.removeExtra(com.rheo.ultracast.service.ShareNotice.EXTRA); noticeTapped = true }
+    }
+    override fun onResume() {
+        super.onResume()
+        if (noticeTapped) { noticeTapped = false; if (session.share.value.phase == "starting") startProjectionFlow() }
+    }
+
     private fun launchProjection() {
         try {
             val mpm = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
@@ -88,11 +105,13 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        noticeIntent(intent)
         takeShare(intent)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        noticeIntent(intent)
         takeShare(intent)
         setContent {
             UltraApp(
@@ -103,10 +122,8 @@ class MainActivity : ComponentActivity() {
         }
         scope.launch {
             session.projectionRequest.collect {
-                if (Build.VERSION.SDK_INT >= 29 && session.settings.value.phoneSound &&
-                    checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-                    audioPermission.launch(Manifest.permission.RECORD_AUDIO)
-                } else launchProjection()
+                // Only while this screen is showing; from the background the session sends a notification instead.
+                if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) startProjectionFlow()
             }
         }
         scope.launch {
