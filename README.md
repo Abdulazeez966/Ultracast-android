@@ -99,6 +99,9 @@ Colors: the dark theme's navy is now neutral gray, same values as laptop 0.8.7. 
 - The phone now answers the laptop's menu commands (turn the screen, dark screen, lock/power menu) that arrive over the phone-screen control lane, so they work when only "This laptop controls the phone" is running. Before, they were only understood on the main link. Turning the screen and dark screen work without Accessibility; both still need "Display over other apps" (the phone says so if it is off).
 - Not verified: only brace-balance checked here (no Kotlin compiler in this environment); the GitHub build is the real compile test.
 
+## 0.9.10
+Housekeeping only, no behaviour change. Removed an unused list-of-choices screen piece, an unused lock check, an unused colour and three unused imports. Kept `ControlState.pause()` because the core test uses it.
+
 ## 0.9.9
 - Settings > Approvals > "Don't ask me for my laptop": a trusted laptop can look at this phone and send files without UltraCast asking first (sets "Laptop asks to see this phone" and file receiving together). Android's own "Start recording or casting?" box cannot be removed and still appears.
 - The laptop can ask to see the phone while UltraCast is not open: a pop-up notification "The laptop wants to see this phone" appears; one tap opens Android's box (Android does not let apps open it from the background any other way). If nobody taps within 90 seconds the request is declined politely. With "Ask me first" the notification says to tap to answer.

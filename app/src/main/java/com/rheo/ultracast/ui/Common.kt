@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -24,7 +23,6 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -135,34 +133,6 @@ fun UCButton(
 fun Dot(on: Boolean, modifier: Modifier = Modifier) {
     val uc = LocalUC.current
     Box(modifier.size(10.dp).background(if (on) uc.accent else uc.border, CircleShape))
-}
-
-/** A list of choices shown as a card with radio dots. options = value to label. */
-@Composable
-fun ChoiceGroup(title: String, options: List<Pair<String, String>>, selected: String, onSelect: (String) -> Unit) {
-    val uc = LocalUC.current
-    UCCard {
-        T(title, 15, weight = FontWeight.SemiBold)
-        for ((value, label) in options) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .clickable(role = Role.RadioButton) { onSelect(value) },
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                val on = value == selected
-                Box(
-                    Modifier.size(22.dp).border(2.dp, if (on) uc.accent else uc.border, CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    if (on) Box(Modifier.size(10.dp).background(uc.accent, CircleShape))
-                }
-                T(label, 15, if (on) uc.text else uc.muted)
-            }
-        }
-    }
 }
 
 fun fmtSize(n: Long): String = when {

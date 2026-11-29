@@ -1,6 +1,5 @@
 package com.rheo.ultracast.service
 
-import android.app.KeyguardManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -90,10 +89,6 @@ object ScreenAwake {
         dimView = null
         try { wm.removeView(v) } catch (e: Exception) { }
     }
-
-    fun isLocked(ctx: Context): Boolean = try {
-        (ctx.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager).isKeyguardLocked
-    } catch (e: Exception) { false }
 
     /** Calls cb(true) when the phone locks, cb(false) when it is unlocked. */
     fun watch(ctx: Context, cb: (Boolean) -> Unit) {
