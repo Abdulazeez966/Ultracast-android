@@ -103,7 +103,7 @@ class PhoneShare(
                 // Only the capture that THIS callback belongs to may end the share. A late "stopped" from an older capture used to kill the new one.
                 override fun onStop() {
                     post {
-                        if (capturer != null && capturer === mine) { ShareTrace.add("Android stopped the screen capture (projection onStop)"); stop(true) }
+                        if (capturer != null && capturer === mine) { ShareTrace.add("Android stopped the screen capture (projection onStop)"); ShareTrace.add("Phone at that moment: " + com.rheo.ultracast.service.ScreenAwake.describe(app)); stop(true) }
                         else ShareTrace.add("Ignored a late stop from an older capture")
                     }
                 }
@@ -115,7 +115,7 @@ class PhoneShare(
             val (w, ht) = captureSize()
             capW = w; capH = ht
             cap.startCapture(w, ht, 24)
-            ShareTrace.add("Screen capture started at " + w + " x " + ht)
+            ShareTrace.add("Screen capture started at " + w + " x " + ht); ShareTrace.add("Phone now: " + com.rheo.ultracast.service.ScreenAwake.describe(app))
             capturer = cap; helper = h; source = src
             val t = f.createVideoTrack("phone-screen", src)
             track = t

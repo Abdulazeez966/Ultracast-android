@@ -18,6 +18,8 @@ object ScreenOrientation {
     private val main = Handler(Looper.getMainLooper())
     private var holder: View? = null
 
+    val active: Boolean get() = holder != null
+
     fun canDo(ctx: Context): Boolean = try { Settings.canDrawOverlays(ctx) } catch (e: Exception) { false }
 
     /** mode: "landscape", "portrait" or "auto" (let the phone decide again). done(null) = worked, otherwise the reason in plain words. */
@@ -38,7 +40,15 @@ object ScreenOrientation {
                 lp.screenOrientation = if (mode == "landscape") ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
                 wm.addView(v, lp)
                 holder = v
-                done(null)
+                // Do not just trust that the request was taken: look at the screen a moment later and say what really happened.
+                main.postDelayed({
+                    val rot = try { (ctx.getSystemService(Context.DISPLAY_SERVICE) as android.hardware.display.DisplayManager).getDisplay(android.view.Display.DEFAULT_DISPLAY).rotation } catch (e: Exception) { -1 }
+                    val sideways = rot == android.view.Surface.ROTATION_90 || rot == android.view.Surface.ROTATION_270
+                    val upright = rot == android.view.Surface.ROTATION_0 || rot == android.view.Surface.ROTATION_180
+                    com.rheo.ultracast.rtc.ShareTrace.add("Turn to " + mode + ": screen rotation is now " + rot)
+                    if (rot < 0 || (mode == "landscape" && sideways) || (mode == "portrait" && upright)) done(null)
+                    else done("Android took the request but the screen did not turn. This phone may ignore turning from another app.")
+                }, 700)
             } catch (e: Exception) { done("Android would not turn the screen.") }
         }
     }

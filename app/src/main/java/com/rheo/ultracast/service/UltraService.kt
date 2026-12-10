@@ -19,7 +19,7 @@ import com.rheo.ultracast.UltraApplication
 /**
  * Keeps UltraCast alive while this phone is connected to a laptop, even when you are in another app.
  * (Android switches off apps that are not on screen; a running service with a notification is how an app says "I am in use".)
- * It also holds the WiFi awake. Sharing this phone's screen needs the same service, started in "projection" mode.
+ * It also holds the WiFi awake. Sharing this phone's screen has its own service (ShareService).
  */
 class UltraService : Service() {
     private var wifi: WifiManager.WifiLock? = null
@@ -29,34 +29,25 @@ class UltraService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val session = (application as UltraApplication).session
+        if (intent?.action == ACT_RESET) {
+            session.resetScreen()
+            return START_NOT_STICKY
+        }
         if (intent?.action == ACT_DISCONNECT) {
             session.disconnect()
             stopSelf()
             return START_NOT_STICKY
         }
-        val projection = intent?.getBooleanExtra(EXTRA_PROJECTION, false) == true
         val text = intent?.getStringExtra(EXTRA_TEXT) ?: "Connected"
         try {
             val n = buildNotification(this, text)
-            if (Build.VERSION.SDK_INT >= 29) {
-                var type = ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
-                if (projection) type = type or ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
-                // Capturing sound while another app is in front needs the service to say it may use the "microphone" (never used for the microphone itself).
-                if (projection && Build.VERSION.SDK_INT >= 30 && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) type = type or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
-                // A fresh start of the "screen sharing" kind, after the permission, is what Android 14+ checks for.
-                if (projection) try { stopForeground(Service.STOP_FOREGROUND_DETACH) } catch (e: Exception) { }
-                com.rheo.ultracast.rtc.ShareTrace.add("Android: starting the background service (projection=" + projection + ", types=" + type + ")")
-                startForeground(NOTIF_ID, n, type)
-            } else {
-                startForeground(NOTIF_ID, n)
-            }
+            if (Build.VERSION.SDK_INT >= 29) startForeground(NOTIF_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
+            else startForeground(NOTIF_ID, n)
         } catch (e: Exception) {
-            com.rheo.ultracast.rtc.ShareTrace.err("background service for screen sharing", e)
-            if (projection) session.projectionFailed("Android would not let UltraCast share the screen. Try again.")
+            com.rheo.ultracast.rtc.ShareTrace.err("background service for the link", e)
             return START_NOT_STICKY
         }
         holdLocks()
-        if (projection) session.projectionServiceReady()
         return START_NOT_STICKY
     }
 
@@ -83,15 +74,15 @@ class UltraService : Service() {
 
     companion object {
         const val ACT_DISCONNECT = "com.rheo.ultracast.DISCONNECT"
-        const val EXTRA_PROJECTION = "projection"
+        const val ACT_RESET = "com.rheo.ultracast.RESET_SCREEN"
         const val EXTRA_TEXT = "text"
         private const val CHANNEL = "uc-link"
-        private const val NOTIF_ID = 7
+        const val NOTIF_ID = 7
 
-        /** Start (or restart in projection mode). Safe to call from anywhere; a refusal by Android is swallowed. */
-        fun start(ctx: Context, text: String, projection: Boolean = false) {
+        /** Start the link service. Safe to call from anywhere; a refusal by Android is swallowed. */
+        fun start(ctx: Context, text: String) {
             try {
-                val i = Intent(ctx, UltraService::class.java).putExtra(EXTRA_TEXT, text).putExtra(EXTRA_PROJECTION, projection)
+                val i = Intent(ctx, UltraService::class.java).putExtra(EXTRA_TEXT, text)
                 if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(i) else ctx.startService(i)
             } catch (e: Exception) { }
         }
@@ -108,13 +99,14 @@ class UltraService : Service() {
             } catch (e: Exception) { }
         }
 
-        private fun buildNotification(ctx: Context, text: String): Notification {
+        internal fun buildNotification(ctx: Context, text: String): Notification {
             val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             if (Build.VERSION.SDK_INT >= 26) {
                 nm.createNotificationChannel(NotificationChannel(CHANNEL, "UltraCast connection", NotificationManager.IMPORTANCE_LOW))
             }
             val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
             val open = PendingIntent.getActivity(ctx, 0, Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT), flags)
+            val reset = PendingIntent.getService(ctx, 3, Intent(ctx, UltraService::class.java).setAction(ACT_RESET), flags)
             val stop = PendingIntent.getService(ctx, 1, Intent(ctx, UltraService::class.java).setAction(ACT_DISCONNECT), flags)
             val clipIntent = PendingIntent.getActivity(ctx, 2, Intent(ctx, com.rheo.ultracast.ClipSendActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_HISTORY or Intent.FLAG_ACTIVITY_NO_ANIMATION), flags)
             val b = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(ctx, CHANNEL) else @Suppress("DEPRECATION") Notification.Builder(ctx)
@@ -124,6 +116,7 @@ class UltraService : Service() {
                 .setOngoing(true)
                 .setContentIntent(open)
                 .addAction(@Suppress("DEPRECATION") Notification.Action.Builder(0, "Send clipboard", clipIntent).build())
+                .addAction(@Suppress("DEPRECATION") Notification.Action.Builder(0, "Reset screen", reset).build())
                 .addAction(@Suppress("DEPRECATION") Notification.Action.Builder(0, "Disconnect", stop).build())
                 .build()
         }

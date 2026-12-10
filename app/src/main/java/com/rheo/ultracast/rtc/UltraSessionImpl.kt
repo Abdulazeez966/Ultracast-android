@@ -259,7 +259,7 @@ class UltraSessionImpl(private val app: Application) : UltraSession {
             UltraService.start(app, "Connected to " + c.laptopName)
             // Stay awake while connected, and tell the laptop when the phone locks or unlocks.
             ScreenAwake.stayAwake(app, true)
-            ScreenAwake.watch(app) { locked -> post { out(mapOf("t" to "phone-state", "locked" to locked)) } }
+            ScreenAwake.watch(app) { locked -> if (!locked && awakeWanted) ScreenAwake.stayAwake(app, true); post { out(mapOf("t" to "phone-state", "locked" to locked)) } }
         } else if (c.phase == Phase.IDLE || c.phase == Phase.FAILED) {
             UltraService.stop(app)
             ScreenAwake.clear(app)
@@ -426,6 +426,7 @@ class UltraSessionImpl(private val app: Application) : UltraSession {
         bindSecret = null
         ScreenOrientation.clear(app)
         ScreenAwake.clear(app)
+        screenChangedFlow.value = false
         laptopCoverFlow.value = false
         laptopLockedFlow.value = false
         mainHandler.post { floatScreen?.close() }
@@ -833,8 +834,14 @@ class UltraSessionImpl(private val app: Application) : UltraSession {
 
     // ---------- messages from the laptop that are not about control: copy and paste, power, turning the screen ----------
     /** Returns true when the message was handled here. */
-    private fun onLaptopMessage(m: Map<String, Any?>, reply: (Map<String, Any?>) -> Unit = { out(it) }): Boolean {
-        when (m.str("t")) {
+    private fun onLaptopMessage(m: Map<String, Any?>, reply0: (Map<String, Any?>) -> Unit = { out(it) }): Boolean {
+        val kind = m.str("t")
+        if (kind == "clip" || kind == "power-ask" || kind == "rotate" || kind == "awake") ShareTrace.add("Command from the laptop: " + kind + " " + (m.str("a") ?: m.str("m") ?: ""))
+        val reply: (Map<String, Any?>) -> Unit = { x ->
+            ShareTrace.add("Answer to the laptop: " + x["t"] + " ok=" + x["ok"] + (if ((x["note"] as? String).isNullOrEmpty()) "" else " (" + x["note"] + ")"))
+            reply0(x)
+        }
+        when (kind) {
             "clip" -> {
                 val text = m.str("s") ?: return true
                 if (!settingsFlow.value.clip || text.length > 6000) return true
@@ -855,25 +862,48 @@ class UltraSessionImpl(private val app: Application) : UltraSession {
                 if (svc == null) {
                     reply(mapOf("t" to "power-answer", "a" to a, "ok" to false, "note" to "Turn on UltraCast under Accessibility on the phone first."))
                 } else {
-                    val ok = if (a == "lock") svc.lockScreen() else svc.powerMenu()
-                    reply(mapOf("t" to "power-answer", "a" to a, "ok" to ok, "note" to if (ok) "" else "This Android version cannot do that."))
+                    if (a == "lock") {
+                        // Our own "keep the screen on" holds can fight a lock request, so let go of them first, then LOOK whether the phone really locked.
+                        ScreenAwake.stayAwake(app, false); ScreenAwake.dim(app, false) { }
+                        val asked = svc.lockScreen()
+                        ShareTrace.add("Lock: Android accepted the request = " + asked)
+                        mainHandler.postDelayed({
+                            val locked = ScreenAwake.offOrLocked(app)
+                            ShareTrace.add("Lock: one second later " + ScreenAwake.describe(app))
+                            if (!locked && awakeWanted) ScreenAwake.stayAwake(app, true)
+                            post { reply(mapOf("t" to "power-answer", "a" to a, "ok" to (asked && locked), "note" to if (!asked) "This Android version cannot do that." else if (locked) "" else "Android took the lock request but the phone did not lock.")) }
+                        }, 1200)
+                    } else {
+                        val ok = svc.powerMenu()
+                        reply(mapOf("t" to "power-answer", "a" to a, "ok" to ok, "note" to if (ok) "" else "This Android version cannot do that."))
+                    }
                 }
                 return true
             }
             "rotate" -> {
                 val mode: String = m.str("m") ?: return true
                 if (mode != "landscape" && mode != "portrait" && mode != "auto") return true
-                ScreenOrientation.apply(app, mode) { reason -> post { reply(mapOf("t" to "rotate-result", "ok" to (reason == null), "note" to (reason ?: ""))) } }
+                ScreenOrientation.apply(app, mode) { reason ->
+                    post {
+                        screenChangedFlow.value = ScreenOrientation.active || ScreenAwake.dimActive
+                        reply(mapOf("t" to "rotate-result", "ok" to (reason == null), "note" to (reason ?: "")))
+                    }
+                }
                 return true
             }
             "awake" -> {
                 val mode: String = m.str("m") ?: return true
-                fun answer(reason: String?) = post { reply(mapOf("t" to "awake-result", "m" to mode, "ok" to (reason == null), "note" to (reason ?: ""))) }
+            fun answer(reason: String?) = post {
+                    screenChangedFlow.value = ScreenOrientation.active || ScreenAwake.dimActive
+                    ShareTrace.add("Black-out window attached = " + ScreenAwake.dimActive)
+                    reply(mapOf("t" to "awake-result", "m" to mode, "ok" to (reason == null),
+                        "note" to (reason ?: if (mode == "dark") "Asked Android for the dimmest screen. If it stays bright, this phone ignores that from another app." else "")))
+                }
                 when (mode) {
-                    "on" -> { ScreenAwake.stayAwake(app, true); ScreenAwake.dim(app, false) { answer(it) } }
-                    "dark" -> { ScreenAwake.stayAwake(app, true); ScreenAwake.dim(app, true) { answer(it) } }
+                    "on" -> { awakeWanted = true; ScreenAwake.stayAwake(app, true); ScreenAwake.dim(app, false) { answer(it) } }
+                    "dark" -> { awakeWanted = true; ScreenAwake.stayAwake(app, true); ScreenAwake.dim(app, true) { answer(it) } }
                     "wake" -> { ScreenAwake.wake(app); answer(null) }
-                    "off" -> { ScreenAwake.stayAwake(app, false); ScreenAwake.dim(app, false) { answer(it) } }
+                    "off" -> { awakeWanted = false; ScreenAwake.stayAwake(app, false); ScreenAwake.dim(app, false) { answer(it) } }
                 }
                 return true
             }
@@ -895,6 +925,21 @@ class UltraSessionImpl(private val app: Application) : UltraSession {
             }
         }
         return false
+    }
+
+    private var awakeWanted = true
+    private val screenChangedFlow = MutableStateFlow(false)
+    override val screenChanged: StateFlow<Boolean> = screenChangedFlow
+
+    /** Undo what the laptop did to this screen (turn lock and black-out). The phone's own way out, always available here. */
+    override fun resetScreen() {
+        post {
+            ShareTrace.add("Reset screen pressed on the phone")
+            ScreenOrientation.clear(app)
+            ScreenAwake.undim(app)
+            screenChangedFlow.value = false
+            note("Screen back to normal.")
+        }
     }
 
     private val laptopCoverFlow = MutableStateFlow(false)
@@ -1080,6 +1125,7 @@ class UltraSessionImpl(private val app: Application) : UltraSession {
         ShareTrace.add("Telling the laptop: not sharing. " + note)
         sendSignal(mapOf("ctl" to "share-denied"))
         shareFlow.value = shareFlow.value.copy(phase = "off", note = note)
+        com.rheo.ultracast.service.ShareService.stop(app)
     }
 
     /** The laptop asked to see this phone. */
@@ -1146,8 +1192,8 @@ class UltraSessionImpl(private val app: Application) : UltraSession {
             ShareTrace.add("Android's permission screen answered: " + (if (resultCode == Activity.RESULT_OK) "Allowed" else "Not allowed (code " + resultCode + ")") + (if (data == null) ", no permission data" else ""))
             if (resultCode != Activity.RESULT_OK || data == null) { denyShare("Sharing was not allowed on this phone."); return@post }
             pendingProjection = data
-            // Android 14 wants the notification service to be running BEFORE it hands out the screen.
-            UltraService.start(app, "Starting to share this phone's screen", projection = true)
+            // Android 14 and newer want a screen-capture service started fresh AFTER the permission, before the screen is taken.
+            com.rheo.ultracast.service.ShareService.start(app)
         }
     }
 
@@ -1161,9 +1207,10 @@ class UltraSessionImpl(private val app: Application) : UltraSession {
         }
     }
 
-    fun projectionFailed(why: String) { ShareTrace.add("Service could not start: " + why); post { pendingProjection = null; denyShare(why) } }
+    fun projectionFailed(why: String) { ShareTrace.add("Service could not start: " + why); post { pendingProjection = null; com.rheo.ultracast.service.ShareService.stop(app); denyShare(why) } }
 
     private fun onSharePhase(phase: String, note: String) {
+        if (phase == "off") com.rheo.ultracast.service.ShareService.stop(app)
         shareFlow.value = shareFlow.value.copy(phase = phase, note = note, laptopControlling = if (phase == "live") shareFlow.value.laptopControlling else false)
         val name = connFlow.value.laptopName
         if (connFlow.value.phase == Phase.CONNECTED) UltraService.update(app, if (phase == "live") "Sharing this phone's screen with $name" else "Connected to $name")

@@ -137,6 +137,10 @@ interface UltraSession {
     fun sendClipboardNow()
     val laptopCover: StateFlow<Boolean>
     val laptopLocked: StateFlow<Boolean>
+    /** True while the laptop has turned this screen sideways/upright or blacked it out. */
+    val screenChanged: StateFlow<Boolean>
+    /** Undo that from the phone itself. */
+    fun resetScreen()
     fun setLaptopCover(on: Boolean)
     /** Called while UltraCast is in front: sends new copied text to the laptop by itself. */
     fun checkClipboard()

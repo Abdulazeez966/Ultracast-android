@@ -19,6 +19,7 @@ import com.rheo.ultracast.UltraSession
 fun HomeScreen(session: UltraSession, onOpenAccessibility: () -> Unit, onChoose: (mode: String) -> Unit) {
     val conn by session.conn.collectAsState()
     val trusted by session.trusted.collectAsState()
+    val screenChanged by session.screenChanged.collectAsState()
     ScreenColumn {
         Title("Home")
         val nearbyLaptop = trusted.firstOrNull { it.nearby }
@@ -26,6 +27,13 @@ fun HomeScreen(session: UltraSession, onOpenAccessibility: () -> Unit, onChoose:
             UCCard(glowOn = true) {
                 T(nearbyLaptop.name + " is nearby", 16, weight = FontWeight.SemiBold)
                 UCButton("Connect", { session.connectTrusted(nearbyLaptop.hid) }, Modifier.fillMaxWidth(), BtnKind.Primary)
+            }
+        }
+        if (screenChanged) {
+            UCCard(glowOn = true) {
+                T("The laptop changed this screen", 16, weight = FontWeight.SemiBold)
+                Muted("It turned it sideways or blacked it out. Tap to put it back.")
+                UCButton("Reset screen", { session.resetScreen() }, Modifier.fillMaxWidth(), BtnKind.Primary)
             }
         }
         SetupCard(onOpenAccessibility)

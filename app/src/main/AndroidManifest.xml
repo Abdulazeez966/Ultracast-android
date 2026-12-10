@@ -55,11 +55,17 @@
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
-        <!-- Keeps the connection alive while you use other apps, and is needed to share this phone's screen. -->
+        <!-- Keeps the connection alive while you use other apps. -->
         <service
             android:name=".service.UltraService"
             android:exported="false"
-            android:foregroundServiceType="dataSync|mediaProjection|microphone" />
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Runs only while this phone's screen is being shared (Android wants a service of its own for that). -->
+        <service
+            android:name=".service.ShareService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection|microphone" />
 
         <!-- Lets your trusted laptop tap and type on this phone. Does nothing until you turn it on in Accessibility settings. -->
         <service

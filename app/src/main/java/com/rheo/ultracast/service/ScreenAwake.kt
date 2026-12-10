@@ -1,5 +1,6 @@
 package com.rheo.ultracast.service
 
+import android.app.KeyguardManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -26,6 +27,24 @@ object ScreenAwake {
     private var lock: PowerManager.WakeLock? = null
     private var dimView: View? = null
     private var receiver: BroadcastReceiver? = null
+
+    val dimActive: Boolean get() = dimView != null
+
+    /** True when the screen is off or the lock screen is showing. */
+    fun offOrLocked(ctx: Context): Boolean = try {
+        val pm = ctx.getSystemService(Context.POWER_SERVICE) as PowerManager
+        val km = ctx.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
+        !pm.isInteractive || km.isKeyguardLocked
+    } catch (e: Exception) { false }
+
+    /** One plain line for the diary: the phone, its Android, and what its screen is doing right now. */
+    fun describe(ctx: Context): String = try {
+        val pm = ctx.getSystemService(Context.POWER_SERVICE) as PowerManager
+        val km = ctx.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
+        android.os.Build.MODEL + ", Android " + android.os.Build.VERSION.RELEASE + " (API " + android.os.Build.VERSION.SDK_INT + "), screen " +
+            (if (pm.isInteractive) "on" else "OFF") + ", " + (if (km.isKeyguardLocked) "LOCKED" else "unlocked") +
+            ", black-out " + (if (dimActive) "on" else "off") + ", turn lock " + (if (ScreenOrientation.active) "on" else "off")
+    } catch (e: Exception) { "state unknown" }
 
     fun canDim(ctx: Context): Boolean = try { Settings.canDrawOverlays(ctx) } catch (e: Exception) { false }
 
